@@ -1,69 +1,67 @@
-# LITA
-Loguidice Interactive Text Analyzer (LITA). Provides a comprehensive, real-time analysis of any text you paste or type into it.
+# LITA™ v3.0 — Loguidice Interactive Text Analyzer
 
-Link to the active Web version: https://bill-loguidice.itch.io/lita-loguidice-interactive-text-analyzer
+**LITA™ (Loguidice Interactive Text Analyzer)** is a self-contained, browser-based text analysis workbench designed to help writers, students, editors, and technical communicators audit their writing in real time for accuracy, readability, rhythm, and style.
 
-v2.0
+## Live Web Versions
 
-LITA™ is a browser-based, real-time text analysis tool designed to help writers, editors, and technical communicators audit their content for readability, rhythm, and style.
+- **itch.io:** https://bill-loguidice.itch.io/lita-loguidice-interactive-text-analyzer
+- **Armchair Arcade:** https://armchairarcade.com/perspectives/loguidice-interactive-text-analyzer/
+- **fullSTEAMahead365:** https://fullsteamahead365.com/loguidice-interactive-text-analyzer/
 
+## Quick Start
 
-Core Functionality
+LITA™ v3.0 is packaged as a single standalone HTML file (`LITA.HTML`) with zero external runtime dependencies:
 
-- Real-Time Analysis: Instantly calculates metrics as you type or paste text, with no server-side processing required (everything happens in the browser!).
-- Dual View Modes:
-	- Write Mode: A distraction-free text entry area.
-	- Preview Mode: A Markdown renderer that formats your text (headers, lists, bold/italics) for easy review.
-- Auto-Save: Your text is automatically saved to the browser's local storage, preventing data loss if the tab is closed.
+1. Download `LITA.HTML` from this repository.
+2. Double-click it to open directly in any modern desktop or mobile web browser—no server, build step, or internet connection required.
 
-Detailed Metrics Dashboard
+## Core Functionality
 
-The app breaks down analysis into three tiers:
-1. Basic Counts: Words, Characters, Letters (A-Z), Sentences, Paragraphs, and Unique Words.
-2. Readability & Flow:
-	- Reading Level: Uses the Flesch-Kincaid Grade Level formula (e.g., "Grade 10," "College").
-	- Reading Time: Estimates time to read based on 225 words per minute.
-	- Averages: Average word length and average sentence length.
-	- Longest Word: Identifies and displays the longest single word in the text.
-3. Stylistic Checks:
-	- Passive Voice: Detects and counts potential passive voice usage (e.g., "was done").
-	- Adverbs: Tracks the usage of "-ly" adverbs to help tighten prose.
+- **Real-Time, Privacy-First Analysis:** Instantly calculates metrics as you type or paste text, with zero server-side processing. Everything stays locally in your browser.
+- **Three View Modes:**
+  - **Write Mode:** A distraction-free editor with a Sans/Monospace font toggle, drag-and-drop `.txt`/`.md` file import, live selection word/character counts, and a customizable **Word Goal** progress tracker.
+  - **Highlight Mode:** Visually highlights passive voice, adverbs, long and very long sentences, and clicked keywords directly inside your text, with toggleable filters and hover notes.
+  - **Markdown Preview:** A safe GitHub Flavored Markdown renderer supporting headings, lists, tables, code blocks, and formatting.
+- **Auto-Save:** Automatically persists your draft, word goal, counting preferences, and Light/Dark theme to your browser's `localStorage` so your work survives refreshes and closed tabs.
 
-Visualizations
+## Detailed Metrics Dashboard
 
-- Sentence Rhythm Graph: A dynamic bar chart at the bottom visualizes the length of every sentence in your text. This helps you "see" the rhythm of your writing—jagged lines indicate good variety, while flat lines indicate monotony.
-- Keyword Density: A list of the most frequent words (excluding common "stop words" like the, and, is) to help with SEO or avoiding repetition.
+### Standard-Accurate Counts
+- **Words:** Matches standard word processors (Microsoft Word and Google Docs) by preserving contractions (`don't`, `it's`), possessives (`daughter's`), hyphenated compounds (`well-known`), formatted numbers (`3.14`, `$1,250.50`), abbreviations (`Dr.`, `U.S.A.`), and URLs as single words.
+- **Characters:** Tracks both total characters (with spaces) and characters without spaces.
+- **Letters, Sentences & Paragraphs:** Full international/Unicode letter counting, abbreviation- and decimal-safe sentence detection, and accurate single- or double-newline paragraph counting.
+- **Vocabulary & Syllables:** Tracks unique words, vocabulary richness (lexical diversity %), total syllables, average word length, average sentence length, and longest word.
 
-Utilities and UI
+### Readability & Flow
+- **Flesch-Kincaid Grade Level:** Estimates U.S. school grade level (e.g., `Grade 10`, `College`).
+- **Flesch Reading Ease:** 0–100 readability score paired with a plain-English rating.
+- **Gunning Fog Index:** Evaluates prose complexity based on sentence length and multi-syllable words.
+- **Reading & Speaking Time:** Estimates silent reading time (default 225 WPM) and speaking time (default 130 WPM), both adjustable to match your pace.
 
-- Theme Support: A fully functional Dark Mode toggle that persists with your preference.
-- Export Reports: Generates a downloadable .txt report containing all current statistics and the full body text.
-- Safety Features: A custom confirmation modal prevents accidental deletion when clicking the "Clear" button.
+### Smarter Stylistic Checks
+- **Passive Voice:** Detects regular and irregular passive constructions (e.g., *"was written"*, *"is often overlooked"*) while filtering out common adjective false positives (such as *"is tired"* or *"was excited"*).
+- **Adverbs (`-ly`):** Tracks `-ly` adverbs to help tighten prose while ignoring non-adverbs like *family*, *early*, *only*, and *friendly*.
+
+## Visualizations & Auditing
+
+- **Interactive Sentence Rhythm Graph:** A color-coded bar chart with an average-length reference line visualizes the word count of every sentence. Hover any bar to inspect a sentence, or click it to highlight that sentence inside the editor.
+- **Keyword & Phrase Density:** Tracks top **Single Words**, **2-Word Phrases**, and **3-Word Phrases** (excluding common stop words) for SEO and repetition checks. Click any entry to highlight every occurrence in your text.
+- **Counting Rules & Accuracy Audit:** Toggle whether hyphenated compounds count as one word or two, optionally strip Markdown syntax before counting, adjust reading/speaking WPM, and inspect a live breakdown of contractions, hyphens, numbers, abbreviations, and URLs—including a comparison against the legacy v2.0 word counter.
+
+## Utilities & Export
+
+- **Find & Replace:** Built-in search and replace bar with match-case and whole-word options.
+- **Text Cleanup Tools:** One-click utilities to fix extra spaces, straighten curly quotes, and convert to Sentence Case or Title Case, with Undo support.
+- **Import & Multi-Format Export:** Import `.txt` or `.md` files via button or drag-and-drop, copy reports to the clipboard, or download full analysis reports as **Plain Text (`.txt`)**, **Markdown (`.md`)**, or **JSON (`.json`)**.
+- **Theme Support & Safety:** Persistent Light/Dark Mode toggle and a confirmation dialog before clearing text to prevent accidental data loss.
+
+## What's New in v3.0
+
+- Rebuilt tokenization engine to eliminate word-count inflation on contractions, possessives, hyphenated words, numbers, and abbreviations.
+- Added **Highlight Mode**, **Word Goal Tracker**, **Live Selection Counter**, **Flesch Reading Ease**, **Gunning Fog Index**, **Speaking Time**, **2- and 3-Word Phrase Density**, **Find & Replace**, **Text Cleanup Tools**, and the **Counting Rules & Accuracy Audit** panel.
+- Upgraded Sentence Rhythm into an interactive chart with hover previews and click-to-highlight.
+- Replaced raw HTML Markdown rendering with a safe GitHub Flavored Markdown preview and added `.md` and `.json` exports alongside `.txt`.
 
 ---
 
-Core Analysis Metrics
-
-- Real-Time Statistics: Instantly calculates word, character, sentence, and paragraph counts as you type or paste content.
-- Reading Time Estimation: Provides an estimated reading time based on a standard 225 WPM average, adjusting dynamically for short snippets or long-form articles.
-- Flesch-Kincaid Grading: Automatically assesses the reading level of your text, categorizing it from "Pre-K" through "Post-Grad" to ensure your content matches your target audience.
-
-Stylistic & Editorial Tools
-
-- Passive Voice Detector: Identifies potential instances of passive voice (e.g., "was done") to help writers strengthen their prose.
-- Adverb Monitor: Tracks the usage of "-ly" adverbs, alerting writers to potential over-reliance on modifiers rather than strong verbs.
-- Keyword Density Analysis: Filters out common stop words to reveal the most frequently used unique terms and their percentage density, useful for SEO optimization and avoiding repetition.
-
-Visualizations & Rhythm
-
-- Sentence Rhythm Graph: A dynamic bar chart visualizes the "shape" of your writing by plotting the length of every sentence. This allows writers to instantly spot monotony (flat lines) or confirm good flow (varied peaks and valleys).
-
-Productivity Features
-
-- Dual View Modes: 
-	- Write Mode: A A distraction-free environment for drafting and editing.
-	- Preview Mode: A built-in Markdown renderer that instantly formats your text (headers, lists, bold/italic) for review.
-- Report Export: Generates and downloads a .txt summary report containing all current statistics and the full text body for documentation tickets or editorial archives.
-- Theme Support: Fully integrated Dark Mode for reduced eye strain during low-light writing sessions.
-- Auto-Save functionality: If you accidentally refresh the page or close the tab, your text will be there when you come back. Your browser's local storage is used.
-- Privacy-First: All analysis is performed client-side in the browser; no text is ever sent to an external server.
+&copy; 2026 Armchair Creative Services, LLC
